@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سماعتي كير &#8211; رعاية سمعية متخصصة يقدمها أخصائيون سعوديون مؤهلون، تصل إليك في منزلك أو مقر عملك، لنمنحك حلولاً متقدمة وتجربة مريحة لتحسين سمعك.</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سماعتي كير">
+<meta property="og:title" content="سماعتي كير &#8211; رعاية سمعية متخصصة يقدمها أخصائيون سعوديون مؤهلون، تصل إليك في منزلك أو مقر عملك، لنمنحك حلولاً متقدمة وتجربة مريحة لتحسين سمعك.">
+<meta property="og:url" content="https://ahmedroa.github.io/sammaty-new-design/">
+<meta property="og:image" content="https://ahmedroa.github.io/sammaty-new-design/theme/img/og.jpg">
+<meta name="theme-color" content="#F9F9FF">
+<link rel="icon" href="theme/img/icon-32.png" sizes="32x32">
+<link rel="icon" href="theme/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="theme/img/icon-180.png">
+<script>window.SM_LIVE=/(^|\.)sammaty\.sa$/i.test(location.hostname);document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="theme/site.css?v=dc98fbc5">
+<!-- TikTok Pixel — سماعتي كير. PageView في كل صفحة، وViewContent في صفحة الخدمة.
+     حدثا Contact و Lead في tiktok-events.js، وشرح الخصوصية والتكرار هناك وأدناه. -->
+<script>
+(function (w, d, t) {
+  'use strict';
+  var PIXEL = 'DAC0H0JC77U21D59TKIG';
+
+  /* صندوق بريد يجمع ما تسجّله order-received.js قبل تحميل tiktok-events.js
+     المؤجَّل. يُنشأ قبل كل شيء ليبقى حدث Lead واصلاً حتى لو كان البكسل
+     مركّباً من مكان آخر وخرجنا من السطر التالي. */
+  w.smTikTok = w.smTikTok || { queue: [], lead: function (o) { this.queue.push(o); } };
+
+  /* v5: لا بكسل أثناء المعاينة المحلية — على sammaty.sa فقط (window.SM_LIVE في أول <head>). */
+  if (!w.SM_LIVE) return;
+
+  /* لا نركّب البكسل مرتين: لو حمّله قبلنا GTM أو إضافة أخرى نكتفي بما هو موجود. */
+  if (w[t] && w[t]._i) return;
+
+  /* ========================== بوّابة الأحداث ==========================
+     حاوية GTM-PCRWPN7C فيها وسم TikTok بنفس رقم هذا البكسل، مضبوط على إرسال
+     ViewContent في «كل الصفحات» بعملة USD وقيمة صفر. وهو وسم «حدث فقط» لا
+     يحمّل الكود الأساسي، فكان صامتاً ("ttq not found") قبل اليوم؛ وبعد تركيب
+     الكود هنا سيبدأ بالعمل. فنمرّر نداءات ttq.track من بوّابة:
+       • كل حدث مرة واحدة في فتحة الصفحة الواحدة (فلا ViewContent ولا
+         Contact مكرّر، ولو ركّبت إضافة أخرى وسماً مستقبلاً).
+       • ViewContent في صفحة الخدمة وحدها، أينما جاء النداء.
+       • identify معطّلة — لا يستطيع أي وسم تمرير اسم أو جوال أو بريد عميل
+         إلى تيك توك (شرط العميل: لا بيانات عملاء ولا بيانات صحية).
+
+     أما ttq.page (حدث PageView) فلا تُغلَّف إطلاقاً، وتبقى دالة تيك توك
+     نفسها: PageView أهم حدث في البكسل، فلا نضع بينه وبين تيك توك أي كود
+     يستطيع كتمه. وتكراره غير وارد أصلاً لأن الكود الأساسي لا يُركَّب مرتين
+     (الفحص في أول هذا الملف)، ولا ينادي ttq.page أحد غير السطر الأخير هنا.
+
+     SDK تيك توك — بعد أن يُحمَّل — يعيد تعريف ttq.track بدالته هو، فتُمحى أي
+     بوّابة مركّبة على الدالة وحدها. لذلك نعترض window.ttq نفسه: كل قراءة له
+     تتحقق أن البوّابة ما زالت قائمة وتعيد تركيبها إن مُحيت. وGTM وكل إضافة
+     تقرأ window.ttq قبل كل نداء، فلا يمرّ نداء إلا من البوّابة.
+     ==================================================================== */
+  var isService = /\/our-services(\.html)?\/?$/.test(d.location.pathname.toLowerCase());
+  var sent = {};
+  function once(k) { if (sent[k]) return false; sent[k] = true; return true; }
+
+  /* يستبدل دالة واحدة على الكائن ببوّابتها، ويعيد البوّابة المركّبة. */
+  function guardOne(obj, name, wrapper) {
+    var desc = Object.getOwnPropertyDescriptor(obj, name);
+    var real = desc && desc.get ? desc.get.call(obj) : desc ? desc.value : obj[name];
+    var fn = function () { return wrapper.call(obj, real, arguments); };
+    try {
+      Object.defineProperty(obj, name, {
+        configurable: true, enumerable: true,
+        get: function () { return fn; },
+        set: function (v) { real = v; }
+      });
+      return fn;
+    } catch (e) {
+      try { obj[name] = fn; return fn; } catch (e2) { return obj[name]; }   /* مجمَّد: نتركه */
+    }
+  }
+
+  function trackGate(real, args) {
+    var ev = String(args[0] || '');
+    if (ev === 'ViewContent' && !isService) return;
+    if (!once(ev)) return;
+    return real.apply(this, args);
+  }
+  function noGate() { return; }
+
+  /* تتأكد أن البوّابة مركّبة الآن — وتعيد تركيب ما استبدله SDK. */
+  function gate(obj) {
+    if (!obj) return obj;
+    var rec = obj.__smGate;
+    if (!rec) {
+      try { Object.defineProperty(obj, '__smGate', { value: {}, configurable: true }); } catch (e) { return obj; }
+      rec = obj.__smGate;
+    }
+    if (obj.track !== rec.track) rec.track = guardOne(obj, 'track', trackGate);
+    if (obj.identify !== rec.identify) rec.identify = guardOne(obj, 'identify', noGate);
+    return obj;
+  }
+
+  /* ---- الكود الأساسي (base code) — نصّ تيك توك الرسمي ---- */
+  w.TiktokAnalyticsObject = t;
+  var ttq = w[t] = w[t] || [];
+  ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready',
+                 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
+  ttq.setAndDefer = function (o, m) { o[m] = function () { o.push([m].concat(Array.prototype.slice.call(arguments, 0))); }; };
+  for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+  ttq.instance = function (id) {
+    for (var e = ttq._i[id] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+    return e;
+  };
+  ttq.load = function (id, opt) {
+    var url = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+    ttq._i = ttq._i || {}; ttq._i[id] = []; ttq._i[id]._u = url;
+    ttq._t = ttq._t || {}; ttq._t[id] = +new Date();
+    ttq._o = ttq._o || {}; ttq._o[id] = opt || {};
+    var s = d.createElement('script');
+    s.type = 'text/javascript'; s.async = true; s.src = url + '?sdkid=' + id + '&lib=' + t;
+    var f = d.getElementsByTagName('script')[0];
+    f.parentNode.insertBefore(s, f);
+  };
+
+  /* البوّابة الآن، ثم عند كل قراءة لـ window.ttq وعند أي استبدال للكائن. */
+  var held = gate(ttq);
+  try {
+    Object.defineProperty(w, t, {
+      configurable: true, enumerable: true,
+      get: function () { return gate(held); },
+      set: function (v) { held = v; gate(v); }
+    });
+  } catch (e) { /* متصفح قديم: تبقى بوّابة الكائن الحالي وحدها */ }
+
+  /* ننادي على الكائن المحلي مباشرة لا على window.ttq، فلا يعتمد إرسال
+     PageView على نجاح اعتراض المتغيّر العام أعلاه. وكل نداء في try خاص به
+     حتى لا يمنع فشلُ أحدهما الآخر. */
+  ttq.load(PIXEL);
+  try { ttq.page(); } catch (e) { /* PageView لا يسقط بسبب غيره */ }
+  if (isService) {
+    try { ttq.track('ViewContent', { content_type: 'product_group', content_id: 'our-services' }); } catch (e) {}
+  }
+})(window, document, 'ttq');
+</script>
+<!-- End TikTok Pixel -->
+<!-- Google Tag Manager -->
+<script>if (window.SM_LIVE) (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PCRWPN7C');</script>
+<!-- End Google Tag Manager -->
+<!-- Meta Pixel Code -->
+<script>
+if (window.SM_LIVE) {
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1846465013464677');
+fbq('track', 'PageView');
+}
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1846465013464677&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body class="pg-home">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCRWPN7C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">تخطي إلى المحتوى الأساسي</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><picture><source type="image/webp" srcset="theme/img/logo.webp"><img src="theme/img/logo.png" alt="سماعتي كير" width="420" height="182" decoding="async"></picture></a>
+    <nav class="links" aria-label="القائمة الرئيسية"><a href="index.html" aria-current="page">الرئيسية</a><a href="about-us.html">من نحن</a><a href="our-services.html">خدماتنا</a><a href="employment.html">التوظيف</a></nav>
+    <div class="tools">
+      <a class="lang" href="en/index.html" hreflang="en" lang="en"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>English</a>
+      <a class="btn btn-main btn-nav" href="contact-us.html">تواصل معنا</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="القائمة"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <nav aria-label="القائمة"><a href="index.html" aria-current="page">الرئيسية</a><a href="about-us.html">من نحن</a><a href="our-services.html">خدماتنا</a><a href="employment.html">التوظيف</a><a href="terms-and-conditions.html">الشروط والأحكام</a></nav>
+    <div class="sheet-foot"><a class="btn btn-main" href="contact-us.html">تواصل معانا</a>
+    <a class="btn btn-soft" href="en/index.html" hreflang="en" lang="en"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>English</a></div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-copy">
+    <h1>سماعتي</h1>
+    <p class="lead">رعاية سمعية متخصصة يقدمها أخصائيون سعوديون مؤهلون، تصل إليك في منزلك أو مقر عملك، لنمنحك حلولاً متقدمة وتجربة مريحة لتحسين سمعك.</p>
+    <div class="acts"><a class="btn btn-main" href="our-services.html">احجز موعدك الآن</a><a class="btn btn-white" href="our-services.html">تعرف على خدماتنا</a></div>
+  </div>
+  <div class="stage">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <figure class="bezel"><picture><source type="image/webp" srcset="theme/img/hero-home.webp"><img src="theme/img/hero-home.jpg" alt="أخصائية من سماعتي تُجري فحص سمع في منزل العميل" width="1050" height="1400" fetchpriority="high" decoding="async"></picture></figure>
+    <div class="fl fl-audiogram p1" aria-hidden="true"><svg class="art-audio" viewBox="0 0 244 150" fill="none"><g class="g"><path d="M22 16V136"/><path d="M62 16V136"/><path d="M102 16V136"/><path d="M142 16V136"/><path d="M182 16V136"/><path d="M222 16V136"/><path d="M12 16H232"/><path d="M12 46H232"/><path d="M12 76H232"/><path d="M12 106H232"/><path d="M12 136H232"/></g>
+<path class="l" d="M22 48L62 52L102 62L142 90L182 116L222 120" pathLength="1"/><path class="r" d="M22 34L62 38L102 52L142 72L182 96L222 102" pathLength="1"/>
+<path class="lx" d="M17 43l10 10m0-10l-10 10"/><path class="lx" d="M57 47l10 10m0-10l-10 10"/><path class="lx" d="M97 57l10 10m0-10l-10 10"/><path class="lx" d="M137 85l10 10m0-10l-10 10"/><path class="lx" d="M177 111l10 10m0-10l-10 10"/><path class="lx" d="M217 115l10 10m0-10l-10 10"/><circle class="ro" cx="22" cy="34" r="5.5"/><circle class="ro" cx="62" cy="38" r="5.5"/><circle class="ro" cx="102" cy="52" r="5.5"/><circle class="ro" cx="142" cy="72" r="5.5"/><circle class="ro" cx="182" cy="96" r="5.5"/><circle class="ro" cx="222" cy="102" r="5.5"/></svg></div><div class="fl fl-wave p2" aria-hidden="true"><div class="art-wave"><i style="--h:22%;--d:0.00s"></i><i style="--h:38%;--d:0.09s"></i><i style="--h:60%;--d:0.18s"></i><i style="--h:34%;--d:0.27s"></i><i style="--h:78%;--d:0.36s"></i><i style="--h:52%;--d:0.45s"></i><i style="--h:96%;--d:0.54s"></i><i style="--h:64%;--d:0.63s"></i><i style="--h:44%;--d:0.72s"></i><i style="--h:88%;--d:0.81s"></i><i style="--h:58%;--d:0.90s"></i><i style="--h:30%;--d:0.99s"></i><i style="--h:72%;--d:1.08s"></i><i style="--h:46%;--d:1.17s"></i><i style="--h:90%;--d:1.26s"></i><i style="--h:54%;--d:1.35s"></i><i style="--h:36%;--d:1.44s"></i><i style="--h:66%;--d:1.53s"></i><i style="--h:26%;--d:1.62s"></i><i style="--h:42%;--d:1.71s"></i></div></div><div class="fl fl-calendar p3" aria-hidden="true"><div class="art-cal"><span><b></b><b></b></span><div><i></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i><i class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i></i><i></i></div></div></div><div class="fl fl-aid p4" aria-hidden="true"><svg class="art-aid" viewBox="0 0 120 120" fill="none">
+<path class="tube" d="M66 24C52 8 24 14 22 46c-.6 9 2 14 2 22"/>
+<path class="dome" d="M14 66c0-6 4-9 9.500-9S33 60 33 66c0 5-3 12-9.500 12S14 71 14 66Z"/>
+<path class="body" d="M64 22c6-7 18-6 26 4 12 15 12 39 1 57-8 13-23 21-34 18-9-2.500-11-12-4-18 10-8 15-17 14-29-1-13-12-22-3-32Z"/>
+<path class="slot" d="M84 36c5 8 7 17 6 27"/><circle class="btn" cx="80" cy="78" r="5"/></svg></div><div class="fl fl-route p5" aria-hidden="true"><div class="art-route"><span class="tile t-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><svg viewBox="0 0 90 24" fill="none"><path d="M2 12C20-6 34 30 50 12S76 4 88 12"/></svg><span class="tile t-brand"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span></div></div>
+  </div>
+</section>
+
+<section class="sec brands" id="partners">
+  <div class="wrap"><div class="ttl rv"><span class="lbl">شركاؤنا</span><h2>ماركات السماعات <em>المعتمدة</em></h2><p>نتعامل مع أفضل العلامات التجارية العالمية في صناعة السماعات الطبية</p></div></div>
+  <div class="marquee"><div class="track"><picture><source type="image/webp" srcset="theme/img/brands/starkey.webp"><img src="theme/img/brands/starkey.png" alt="Starkey" width="480" height="251" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/hansaton.webp"><img src="theme/img/brands/hansaton.png" alt="Hansaton" width="480" height="116" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/widex.webp"><img src="theme/img/brands/widex.png" alt="Widex" width="420" height="150" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/helix.webp"><img src="theme/img/brands/helix.png" alt="Helix Hearing Systems" width="480" height="242" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/sonic.webp"><img src="theme/img/brands/sonic.png" alt="Sonic Innovations" width="480" height="240" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/bernafon.webp"><img src="theme/img/brands/bernafon.png" alt="Bernafon" width="480" height="249" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/oticon.webp"><img src="theme/img/brands/oticon.png" alt="Oticon" width="480" height="149" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/audibel.webp"><img src="theme/img/brands/audibel.png" alt="Audibel" width="480" height="328" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/beltone.webp"><img src="theme/img/brands/beltone.png" alt="Beltone" width="480" height="96" loading="lazy" decoding="async"></picture></div><div class="track" aria-hidden="true"><picture><source type="image/webp" srcset="theme/img/brands/starkey.webp"><img src="theme/img/brands/starkey.png" alt="" width="480" height="251" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/hansaton.webp"><img src="theme/img/brands/hansaton.png" alt="" width="480" height="116" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/widex.webp"><img src="theme/img/brands/widex.png" alt="" width="420" height="150" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/helix.webp"><img src="theme/img/brands/helix.png" alt="" width="480" height="242" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/sonic.webp"><img src="theme/img/brands/sonic.png" alt="" width="480" height="240" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/bernafon.webp"><img src="theme/img/brands/bernafon.png" alt="" width="480" height="249" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/oticon.webp"><img src="theme/img/brands/oticon.png" alt="" width="480" height="149" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/audibel.webp"><img src="theme/img/brands/audibel.png" alt="" width="480" height="328" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="theme/img/brands/beltone.webp"><img src="theme/img/brands/beltone.png" alt="" width="480" height="96" loading="lazy" decoding="async"></picture></div></div>
+</section>
+
+<section class="sec" id="challenges">
+  <div class="panel lav wrap-x">
+    <div class="panel-copy">
+      <div class="ttl start rv"><span class="lbl">نتفهم التحديات</span><h2>نوفّر عليك <em>عناء الطريق</em></h2><p>استناداً إلى استطلاع أجريناه مع عملائنا، تبيّن أن <b>ازدحامات الطرق</b> و<b>صعوبة إيجاد المواقف</b> وضيق الوقت وبُعد المسافة تمثّل العوائق الرئيسية التي تحول دون زيارة العيادات. لذلك، قرّرنا في <b>سماعتي</b> أن نُلغي هذه العوائق كلياً — فأخصائيونا يصلون إليك أينما كنت، بكامل المعدات والكفاءة المهنية.</p></div>
+      <h3 class="sub rv">أبرز أسباب استدعاء عملائنا لنا</h3>
+      <div class="rv"><ul class="rows"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg><div>صعوبة التنقل والخروج لبعض الحالات</div></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><div>بعد المسافة ومشاكل المواقف</div></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18.5a3.5 3.5 0 1 0 7 0c0-1.57.92-2.52 2.04-3.46"/><path d="M6 8.5c0-.75.13-1.47.36-2.14"/><path d="M8.8 3.15A6.5 6.5 0 0 1 19 8.5c0 1.63-.44 2.81-1.09 3.76"/><path d="M12.5 6A2.5 2.5 0 0 1 15 8.5M10 13a2 2 0 0 0 1.82-1.18"/><path d="m2 2 20 20"/></svg><div>انكار ضعف السمع و الخجل من الاعتراف به</div></li></ul></div>
+    </div>
+    <div class="panel-art">
+      <figure class="bezel rv"><picture><source type="image/webp" srcset="theme/img/challenge.webp"><img src="theme/img/challenge.jpg" alt="ازدحام الطرق في المدينة" width="886" height="1100" loading="lazy" decoding="async"></picture></figure>
+      <div class="sol rv"><span class="tile t-brand"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><div><h3>الحل مع سماعتي</h3><p>لا حاجة للخروج من المنزل — الأخصائي يأتي إليك بكامل المعدات والأجهزة اللازمة</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec " id="about"><div class="wrap"><div class="ttl rv"><span class="lbl">تعرّف علينا</span><h2>نبذة <em>عنّا</em></h2><p>سماعتي منصة سعودية تقدم الخدمات السمعية المتكاملة من فحص سمع، اخذ طبعة الاذن ، برمجة وضبط السماعات الطبية ، توفير سماعة طبية جديدة عبر نخبة من الأخصائيين السعوديين، مباشرة في منزلك أو مقر عملك.</p><p>لأننا ندرك أن زيارة العيادة قد تكون صعبة لبعض العملاء، خاصة كبار السن أو من لديهم ظروف خاصة. لذلك صممنا خدماتنا لتصل إليك الخدمة السمعية أينما كنت.</p></div>
+  <div class="bento">
+    <figure class="b-photo rv"><picture><source type="image/webp" srcset="theme/img/about-home.webp"><img src="theme/img/about-home.jpg" alt="جهاز فحص السمع أثناء زيارة منزلية" width="768" height="1024" loading="lazy" decoding="async"></picture></figure>
+    <div class="card b-vision rv"><span class="tile t-violet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>رؤيتنا</h3><p>أن تكون سماعتي الخيار الأول في المملكة لخدمات الرعاية السمعية المنزلية، عبر تقديم خدمات متخصصة عالية الجودة تصل إلى كل منزل، بقيادة كوادر سعودية مؤهلة، وبأعلى معايير الاحترافية والموثوقية</p></div>
+    <div class="card b-mission rv"><span class="tile t-sky"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><h3>رسالتنا</h3><p>تقديم خدمات سمعية احترافية في منازل عملائنا، من خلال فريق من الأخصائيين السعوديين المؤهلين، مع ضمان الخصوصية والراحة، والمساهمة في تحسين جودة حياة من يعانون من مشاكل السمع.</p></div>
+    <div class="card b-why rv"><h3>لماذا سماعتي؟</h3><ul><li><span class="tile t-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>نصل إليك في منزلك أو مكان عملك</span></li><li><span class="tile t-brand"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span><span>أخصائيون وأخصائيات سعوديون معتمدون ذوو خبرة وكفاءة</span></li><li><span class="tile t-amber"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><span>مواعيد مرنة تناسب جدولك اليومي</span></li></ul></div>
+  </div></div></section>
+
+<section class="sec " id="values"><div class="wrap"><div class="ttl rv"><h2>قيمنا</h2><p>المبادئ التي نؤمن بها ونعمل وفقها كل يوم</p></div>
+  <div class="cards c3 slim"><div class="card rv"><span class="tile t-violet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><h3>الخصوصية والأمان</h3></div><div class="card rv"><span class="tile t-pink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><h3>الجودة والاحترافية</h3></div><div class="card rv"><span class="tile t-sky"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><h3>التفهّم الكامل</h3></div></div>
+  <div class="stats n3 rv">
+  <div class="stat lead-stat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><b>خبرة وكفاءة</b><span>أخصائيون مؤهلون</span></div>
+  <div class="stat c0"><strong><bdi dir="ltr">+<span data-n="30">30</span></bdi></strong><span>أخصائي مؤهل</span></div><div class="stat c1"><strong><bdi dir="ltr">+<span data-n="13">13</span></bdi></strong><span>مدينة نخدمها</span></div>
+</div></div></section>
+
+<section class="sec " id="services"><div class="wrap"><div class="ttl rv"><span class="lbl">ماذا نقدم</span><h2>خدماتنا</h2><p>نقدم لك خدمات متكاملة لفحص السمع والسماعات الطبية في منزلك</p></div><div class="plans"><article class="plan tone-brand rv">
+  <span class="flag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>عرض خاص لفترة محدودة</span>
+  <header><span class="tile t-brand"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><h3>خدمات العناية السمعية للبالغين</h3>
+  <p class="price"><del>700 ريال</del><strong>490</strong> <span>ريال</span></p></header>
+  <div class="visits"><div class="visit"><h4>الزيارة الأولى تشمل:</h4><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>فحص سمع منزلي بأحدث الأجهزة المتطورة.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>شرح نتيجة فحص السمع بدقة للمريض وذويه.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>التوصيات اللازمة حول ضعف السمع إن وجد.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>إعادة ضبط وبرمجة السماعات الطبية المتوفرة لدى العميل.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>أخذ مقاسات طبعة الأذن عند الحاجة.</span></li></ul></div><div class="visit alt"><h4>تشمل الزيارة الثانية (مجاناً):</h4><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>توصيل السماعات الطبية الجديدة لمنزل العميل.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>برمجة السماعات الطبية الجديدة بدقة وعناية.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>شرح طريقة الاستخدام والعناية بالسماعات الطبية.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>تقديم خطة متابعة طبية مخصصة للعميل.</span></li></ul></div></div>
+  <a class="btn btn-main btn-lg" href="checkout.html?service=new">احجز الآن</a>
+</article><article class="plan tone-pink rv">
+  <span class="flag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>عرض خاص لفترة محدودة</span>
+  <header><span class="tile t-pink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg></span><h3>خدمات العناية السمعية للأطفال والرضّع (ABR)</h3>
+  <p class="price"><del>1,400 ريال</del><strong>990</strong> <span>ريال</span></p></header>
+  <div class="visits"><div class="visit"><h4>الزيارة الأولى تشمل:</h4><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>فحص سمع منزلي بأفضل الأجهزة المتطورة للأطفال والرضّع (ABR) أثناء نومهم وبين ألعابهم.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>شرح نتائج فحص السمع بدقة للأهل.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>التوصيات والاستشارات اللازمة حول الضعف السمعي حال وجوده.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>أخذ مقاسات طبعة الأذن للأطفال لتجهيز السماعات الجديدة عند الحاجة.</span></li></ul></div><div class="visit alt"><h4>تشمل الزيارة الثانية (مجاناً):</h4><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>توصيل السماعات الطبية الجديدة بعد جاهزيتها من الشركة المختارة لمنزل الطفل.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>برمجة السماعات الطبية الجديدة في المنزل.</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>تقديم الإرشادات والتوصيات اللازمة حول استخدام السماعات الطبية والعناية بها.</span></li></ul></div></div>
+  <a class="btn btn-main btn-lg" href="checkout.html?service=kids">احجز الآن</a>
+</article></div></div></section>
+
+<section class="sec " id="why"><div class="wrap"><div class="ttl rv"><span class="lbl">لماذا سماعتي؟</span><h2>لماذا <em>تختارنا؟</em></h2><p>هدفنا: ضمان الخصوصية العالية، وتحسين جودة حياتك، خصوصاً لمن يصعب عليهم زيارة العيادات.</p></div>
+  <div class="around">
+    <figure class="bezel rv"><picture><source type="image/webp" srcset="theme/img/why.webp"><img src="theme/img/why.jpg" alt="أخصائية من سماعتي أثناء فحص سمع منزلي" width="768" height="1024" loading="lazy" decoding="async"></picture></figure>
+    <div class="card rv"><span class="tile t-violet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><h3>خصوصية عالية</h3><p>نوفر لك خدمة شخصية متميزة في راحة منزلك مع الحفاظ على خصوصيتك الكاملة</p></div><div class="card rv"><span class="tile t-sky"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>أخصائيون سعوديون</h3><p>فريق من الأخصائيين السعوديين المؤهلين ذوي خبرة وكفاءة في المجال</p></div><div class="card rv"><span class="tile t-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg></span><h3>أسعار تنافسية</h3><p>نقدم أفضل الأسعار مع جودة عالية في الخدمة والمتابعة المستمرة</p></div><div class="card rv"><span class="tile t-amber"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span><h3>دعم مستمر</h3><p>متابعة دورية وخدمة عملاء متاحة على مدار الساعة لضمان راحتك</p></div>
+  </div></div></section>
+
+<section class="sec" id="app">
+  <div class="panel sky wrap-x">
+    <div class="panel-copy">
+      <span class="flag rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>قريباً جداً</span>
+      <div class="ttl start rv"><h2>تطبيق <em>سماعتي</em></h2><p>نعمل على إطلاق تطبيق سماعتي والذي سيجعل من اقتناء المنتج المناسب واستدعاء الأخصائي أو الأخصائية السعوديين المتميزين والذي يفخر بهم فريق سماعتي.</p></div>
+      <div class="rv"><ul class="rows"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><div>حجز موعد فوري مع أخصائي سمع</div></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><div>تصفح المنتجات والسماعات الطبية</div></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div>متابعة حالتك الصحية</div></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg><div>استشارات عن بُعد</div></li></ul></div>
+      <div class="stores rv"><span class="store"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>متاح على</small><b>App Store</b></span></span><span class="store"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>متاح على</small><b>Google Play</b></span></span></div>
+    </div>
+    <div class="panel-art">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <figure class="bezel rv"><picture><source type="image/webp" srcset="theme/img/app.webp"><img src="theme/img/app.jpg" alt="تطبيق سماعتي على الجوال" width="908" height="1200" loading="lazy" decoding="async"></picture></figure>
+      <div class="fl fl-calendar q1" aria-hidden="true"><div class="art-cal"><span><b></b><b></b></span><div><i></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i><i class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i></i><i></i></div></div></div><div class="fl fl-audiogram q2" aria-hidden="true"><svg class="art-audio" viewBox="0 0 244 150" fill="none"><g class="g"><path d="M22 16V136"/><path d="M62 16V136"/><path d="M102 16V136"/><path d="M142 16V136"/><path d="M182 16V136"/><path d="M222 16V136"/><path d="M12 16H232"/><path d="M12 46H232"/><path d="M12 76H232"/><path d="M12 106H232"/><path d="M12 136H232"/></g>
+<path class="l" d="M22 48L62 52L102 62L142 90L182 116L222 120" pathLength="1"/><path class="r" d="M22 34L62 38L102 52L142 72L182 96L222 102" pathLength="1"/>
+<path class="lx" d="M17 43l10 10m0-10l-10 10"/><path class="lx" d="M57 47l10 10m0-10l-10 10"/><path class="lx" d="M97 57l10 10m0-10l-10 10"/><path class="lx" d="M137 85l10 10m0-10l-10 10"/><path class="lx" d="M177 111l10 10m0-10l-10 10"/><path class="lx" d="M217 115l10 10m0-10l-10 10"/><circle class="ro" cx="22" cy="34" r="5.5"/><circle class="ro" cx="62" cy="38" r="5.5"/><circle class="ro" cx="102" cy="52" r="5.5"/><circle class="ro" cx="142" cy="72" r="5.5"/><circle class="ro" cx="182" cy="96" r="5.5"/><circle class="ro" cx="222" cy="102" r="5.5"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec " id="contact"><div class="wrap"><div class="ttl rv"><h2>تواصل <em>معنا</em></h2><p>نسعد بتواصلك معنا في أي وقت</p></div>
+  <div class="reach">
+    <div class="ways">
+      <a class="way rv" href="mailto:info@sammaty.sa"><span class="tile t-violet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span><b>البريد الإلكتروني</b><span dir="ltr">info@sammaty.sa</span></span></a>
+      <a class="way rv" href="tel:920012332"><span class="tile t-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><b>الهاتف</b><span dir="ltr">920012332</span></span></a>
+      <a class="way rv" href="https://maps.app.goo.gl/kqb4CZEGsHm9UK7P7" target="_blank" rel="noopener"><span class="tile t-pink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><b>العنوان</b><span>7144 طريق الملك فهد الفرعي<br>الرقم الفرعي 4445 - حي الملقا<br>الرمز البريدي 13521<br>الدور الاول - مكتب 8</span></span></a>
+      <div class="reach-art" aria-hidden="true"><div class="art-wave"><i style="--h:22%;--d:0.00s"></i><i style="--h:38%;--d:0.09s"></i><i style="--h:60%;--d:0.18s"></i><i style="--h:34%;--d:0.27s"></i><i style="--h:78%;--d:0.36s"></i><i style="--h:52%;--d:0.45s"></i><i style="--h:96%;--d:0.54s"></i><i style="--h:64%;--d:0.63s"></i><i style="--h:44%;--d:0.72s"></i><i style="--h:88%;--d:0.81s"></i><i style="--h:58%;--d:0.90s"></i><i style="--h:30%;--d:0.99s"></i><i style="--h:72%;--d:1.08s"></i><i style="--h:46%;--d:1.17s"></i><i style="--h:90%;--d:1.26s"></i><i style="--h:54%;--d:1.35s"></i><i style="--h:36%;--d:1.44s"></i><i style="--h:66%;--d:1.53s"></i><i style="--h:26%;--d:1.62s"></i><i style="--h:42%;--d:1.71s"></i></div></div>
+    </div>
+    <div class="box rv"><form class="elementor-form" method="post" novalidate><div class="fields"><div class="elementor-field-group full"><label for="form-field-name">الاسم الكامل</label><input type="text" name="form_fields[name]" id="form-field-name" required placeholder="أدخل اسمك كامل" autocomplete="name"></div><div class="elementor-field-group"><label for="form-field-field_a31a869">رقم الجوال</label><input type="tel" name="form_fields[field_a31a869]" id="form-field-field_a31a869" required placeholder="5XXXXXXXX" inputmode="numeric" autocomplete="tel"></div><div class="elementor-field-group"><label for="form-field-email">البريد الإلكتروني</label><input type="email" name="form_fields[email]" id="form-field-email" required placeholder="example@email.com" autocomplete="email"></div><div class="elementor-field-group full"><label for="form-field-message">الرسالة</label><textarea name="form_fields[message]" id="form-field-message" required rows="5" placeholder="اكتب رسالتك هنا (حد أقصى 500 حرف)"></textarea></div></div><button class="btn btn-main btn-lg" type="submit">إرسال الرسالة</button></form></div>
+  </div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-a">
+      <div class="foot-brand"><a class="brand" href="index.html"><picture><source type="image/webp" srcset="theme/img/logo.webp"><img src="theme/img/logo.png" alt="سماعتي كير" width="420" height="182" loading="lazy" decoding="async"></picture></a><p>العناية الخاصة بسماعتك وسمعك أصبحت مسؤوليتنا. حلول مبتكرة لتحسين سمعك.</p></div>
+      <div class="foot-legal">
+        <div><picture><source type="image/webp" srcset="theme/img/badge-cr.webp"><img src="theme/img/badge-cr.png" alt="" width="113" height="120" loading="lazy" decoding="async"></picture><span><small>رقم السجل التجارى</small><b>7051434889</b></span></div>
+        <div><picture><source type="image/webp" srcset="theme/img/badge-vat.webp"><img src="theme/img/badge-vat.png" alt="" width="105" height="120" loading="lazy" decoding="async"></picture><span><small>الرقم الضريبي</small><b>314183817400003</b></span></div>
+      </div>
+    </div>
+    <div class="foot-b">
+      <div><h3>روابط سريعة</h3><ul class="foot-links"><li><a href="index.html">الرئيسية</a></li><li><a href="about-us.html">من نحن</a></li><li><a href="our-services.html">خدماتنا</a></li><li><a href="employment.html">التوظيف</a></li><li><a href="terms-and-conditions.html">الشروط والأحكام</a></li></ul></div>
+      <div class="foot-contact"><h3>تواصل معنا</h3>
+        <ul>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><a href="https://maps.app.goo.gl/kqb4CZEGsHm9UK7P7" target="_blank" rel="noopener">الرياض-المملكة العربية السعودية</a></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span dir="ltr">7144 King Fahad Road Branch Rd, Secondary No 4445 Al Malqa Dist.<br>RIYADH, Kingdom of Saudi Arabia 13521</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:920012332" dir="ltr">920012332</a></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:info@sammaty.sa" dir="ltr">info@sammaty.sa</a></li>
+        </ul></div>
+      <div class="foot-soc"><div class="soc"><a href="#" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://x.com/Sammaty_care" target="_blank" rel="noopener" aria-label="X"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.instagram.com/Sammaty_care" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a></div></div>
+    </div>
+    <div class="foot-c"><span>حقوق النشر © 2026 جميع الحقوق محفوظة | سماعتي كير</span><b lang="en" dir="ltr">Sammaty Care Establishment</b><a href="https://aait.sa" target="_blank" rel="noopener" lang="en" dir="ltr">Powered By AAIT</a></div>
+  </div>
+</footer>
+<div class="book"><a class="btn btn-main" href="our-services.html">احجز موعدك الآن</a><a class="wa" href="https://wa.me/966920012332" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a><a class="ph" href="tel:920012332" aria-label="Phone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
+<script src="theme/site.js?v=23176f93" defer></script>
+<script src="clone.js" defer></script>
+<script src="tiktok-events.js" defer></script>
+</body>
+</html>

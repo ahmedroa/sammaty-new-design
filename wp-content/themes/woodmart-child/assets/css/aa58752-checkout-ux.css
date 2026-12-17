@@ -1,0 +1,44 @@
+/* AA58752 — field-level validation + payment error placement */
+.woocommerce-checkout .woocommerce-NoticeGroup-checkout,
+.woocommerce-checkout .woocommerce-error,
+.woocommerce-checkout .woocommerce-info,
+.woocommerce-checkout .woocommerce-message {
+  /* keep a compact top summary but prefer field-level */
+}
+.aa58752-field-error {
+  display: block;
+  color: #b32d2e;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 6px 0 0;
+  clear: both;
+}
+.aa58752-field.woocommerce-invalid .input-text,
+.aa58752-field.woocommerce-invalid input,
+.aa58752-field.woocommerce-invalid select,
+.aa58752-field.woocommerce-invalid textarea,
+.aa58752-input.aa58752-invalid {
+  border-color: #b32d2e !important;
+  box-shadow: 0 0 0 1px #b32d2e inset;
+}
+.aa58752-payment-errors {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #f1aeb5;
+  background: #fff5f5;
+  border-radius: 8px;
+  color: #842029;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.aa58752-payment-errors ul {
+  margin: 0;
+  padding: 0 1.2em;
+}
+.aa58752-payment-errors li {
+  margin: 0.25em 0;
+}
+/* Hide piled duplicate top notices once relocated */
+body.aa58752-ux-active .woocommerce-NoticeGroup-checkout.aa58752-relocated-away {
+  display: none !important;
+}

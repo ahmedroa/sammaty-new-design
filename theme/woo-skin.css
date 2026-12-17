@@ -1,0 +1,172 @@
+/* =====================================================================
+   سماعتي — v5 · شكل صفحتي «إتمام الطلب» و«تم استلام الطلب»
+   الصفحتان نفس HTML حق v2 ومنطق الدفع كما هو؛ هذا الملف يغيّر الشكل فقط،
+   ويمنع تنسيقات WordPress من التأثير على الهيدر والفوتر الجديدين.
+   ===================================================================== */
+
+/* ------------------------------------------------------------ 1. الأساس */
+body.woo {
+  font: 400 16px/1.9 var(--font); color: var(--text); background: var(--canvas);
+  --wd-text-font: var(--font); --wd-title-font: var(--font); --wd-entities-title-font: var(--font); --wd-widget-title-font: var(--font);
+  --wd-header-el-font: var(--font); --wd-alternative-font: var(--font); --wd-text-color: var(--text); --wd-title-color: var(--ink);
+  --wd-primary-color: var(--brand); --wd-link-color: var(--brand); --wd-link-color-hover: var(--brand-deep);
+  --wd-form-height: 56px; --wd-form-brd-radius: 17px; --wd-form-brd-width: 1.5px; --wd-form-brd-color: var(--line); --wd-form-brd-color-focus: var(--brand);
+  --wd-form-bg: var(--canvas); --wd-form-color: var(--ink); --wd-form-placeholder-color: #8690A8;
+  --btn-accented-bgcolor: var(--brand); --btn-accented-bgcolor-hover: var(--brand-deep); --btn-accented-brd-radius: 999px; --btn-accented-font-family: var(--font); --btn-accented-font-weight: 600;
+  --btn-default-bgcolor: var(--brand); --btn-default-bgcolor-hover: var(--brand-deep); --btn-default-brd-radius: 999px; --btn-default-font-family: var(--font); --btn-default-font-weight: 600;
+}
+body.woo.elementor-kit-7 {
+  --e-global-typography-primary-font-family: "Alexandria"; --e-global-typography-secondary-font-family: "Alexandria"; --e-global-typography-text-font-family: "Alexandria";
+  --e-global-typography-accent-font-family: "Alexandria"; --e-global-typography-50686cc-font-family: "Alexandria"; --e-global-typography-6c08293-font-family: "Alexandria";
+  --e-global-typography-9dca4b7-font-family: "Alexandria"; --e-global-typography-e60ca73-font-family: "Alexandria"; --e-global-typography-ec2154d-font-family: "Alexandria"; --e-global-typography-f264b8c-font-family: "Alexandria";
+  --e-global-color-primary: var(--brand);
+}
+.woo .main-page-wrapper a { font-size: inherit; font-weight: inherit; }
+.woo .wd-skip-links, .woo .scrollToTop, .woo .wd-close-side, .woo .mobile-nav { display: none !important; }
+/* الهيدر داخل غلاف Woodmart: يبقى عائماً فوق الصفحة */
+.woo .website-wrapper { overflow: visible; background: transparent; }
+.woo :is(.top, .foot, .fab) :is(a, button) { text-transform: none; letter-spacing: 0; text-shadow: none; }
+.woo .burger { min-height: 0; box-shadow: none; background: var(--brand-bg); }
+.woo .top .btn-main { color: #fff; }
+.woo .foot :is(ul, li) { list-style: none; margin: 0; padding-inline-start: 0; --list-mb: 0; --li-mb: 0; }
+.woo .foot :is(h3, b, small) { font-family: var(--font); }
+.woo .foot img, .woo .top img { max-width: none; }
+
+/* ------------------------------------------------------------ 2. رأس الصفحة: نفس موجات الصوت */
+.woo .main-page-wrapper { position: relative; padding-top: 0; margin-top: 0; background: transparent; }
+.woo .main-page-wrapper > .container { max-width: calc(var(--body) + 40px + var(--gut) * 2); }
+.woo .elementor-29084 .elementor-element.elementor-element-01cd426 {
+  --min-height: 0px; --padding-top: 168px; --padding-bottom: 34px; position: relative; z-index: 0; overflow: visible; background: none !important; margin-bottom: -60px;
+}
+/* الموجات في طبقة لحالها، عشان يتلاشى طرفها بدون ما يبهت العنوان */
+.woo .elementor-29084 .elementor-element.elementor-element-01cd426::before {
+  content: ""; display: block; position: absolute; inset: 0; z-index: 0; width: auto; height: auto; border: 0; opacity: 1; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, rgba(var(--brand-rgb), .07) 0 260px, rgba(var(--brand-rgb), .045) 261px 400px, rgba(var(--brand-rgb), .022) 401px 560px, transparent 561px);
+  -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent);
+}
+.woo .elementor-29084 .elementor-element.elementor-element-05ec887 { z-index: 2; }
+.woo .elementor-29084 .elementor-element.elementor-element-05ec887 .elementor-heading-title {
+  padding-bottom: 60px; font-family: var(--font); font-size: clamp(38px, 5vw, 66px); font-weight: 800; line-height: 1.4; letter-spacing: -.01em; color: var(--ink);
+}
+.woo .elementor-element-05ec887.elementor-invisible { visibility: visible; }
+.woo .elementor-30339 .elementor-element.elementor-element-51af3e86 { --gap: 24px 24px; --row-gap: 24px; --column-gap: 24px; padding-block: 24px 16px; }
+
+/* ------------------------------------------------------------ 3. الخطوات */
+.woo :is(.wd-billing-details > .elementor-widget-container > h3, .woocommerce-billing-fields > h3, .woocommerce-additional-fields > h3) {
+  margin: 0 0 18px; font-family: var(--font); font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ink) !important;
+}
+.woo .sm-stepper, .woo .woocommerce-additional-fields { margin-bottom: 20px; padding: 32px; border: 1px solid var(--line); border-radius: 30px; background: #fff; box-shadow: var(--sh-1); }
+.woo .woocommerce-shipping-fields { display: none; }
+/* حقل «المنطقة» يضيفه WooCommerce خارج الحقول المخفية فيظهر مربع فاضي: نخفيه ويبقى داخل النموذج ويُرسل كما هو */
+.woo .woocommerce-billing-fields > #billing_state { display: none; }
+.woo .sm-step-label, .woo .sm-coupon label, .woo .woocommerce-additional-fields label { margin-bottom: 8px; font-family: var(--font); font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.woo .woocommerce-additional-fields label .optional { font-size: 14px; font-weight: 400; color: var(--mute); }
+.woo :is(.sm-step, .sm-coupon-row) input:is([type="tel"], [type="text"]), .woo .sm-step textarea, .woo .woocommerce-additional-fields textarea, .woo .payment_box input:is(.input-text, [type="text"], [type="tel"], [type="password"]) {
+  height: 56px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 17px; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; font-weight: 400; box-shadow: none;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.woo .sm-step textarea, .woo .woocommerce-additional-fields textarea { height: auto; min-height: 128px; padding: 14px 18px; line-height: 1.8; }
+.woo :is(.sm-step, .sm-coupon-row, .payment_box) input:focus, .woo :is(.sm-step, .woocommerce-additional-fields) textarea:focus { border-color: var(--brand) !important; background: #fff; box-shadow: 0 0 0 5px rgba(var(--brand-rgb), .12); }
+.woo .sm-help { font-size: 13.5px; color: var(--mute); }
+.woo .sm-err { color: #C62828; }
+.woo .sm-step-actions { gap: 10px; margin-top: 22px; }
+.woo .sm-btn { height: 54px; padding: 0 34px; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-family: var(--font); font-size: 16px; font-weight: 600; line-height: 1; text-transform: none; letter-spacing: 0; box-shadow: 0 12px 24px -12px rgba(var(--brand-rgb), .7); transition: background-color .2s, transform .25s var(--ease); }
+.woo .sm-btn:hover { background: var(--brand-deep); color: #fff; transform: translateY(-2px); }
+.woo .sm-btn.sm-btn-ghost, .woo .sm-btn.sm-btn-ghost:hover { background: var(--brand-bg); color: var(--brand); box-shadow: none; }
+.woo .sm-section { padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--canvas); }
+.woo .sm-section input[type="text"] { background: #fff; }
+.woo .sm-section-title { font-size: 16px; font-weight: 600; color: var(--ink); }
+.woo .sm-section-title .sm-ico { width: 38px; height: 38px; border-radius: 12px; background: var(--pink-bg); }
+.woo .sm-map-wrap, .woo .sm-map-wrap > * { overflow: hidden; border-radius: 20px; }
+.woo .sm-map-status { border-radius: 15px; padding: 10px 16px; }
+.woo .sm-divider { color: var(--mute); }
+.woo .sm-divider::before, .woo .sm-divider::after { background: var(--line); }
+.woo .textarea-counter, .woo [class*="-counter"] { font-size: 13px; color: var(--mute); }
+
+/* ------------------------------------------------------------ 4. طلبك */
+.woo .elementor-30339 .elementor-element.elementor-element-43db0318 {
+  --padding-top: 30px; --padding-bottom: 30px; --padding-left: 28px; --padding-right: 28px; border-radius: 36px; background: linear-gradient(180deg, var(--lav-panel), #F6F5FF) !important;
+}
+.woo .elementor-element-43db0318 > .elementor-shape { display: none; }
+.woo .elementor-30339 .elementor-element.elementor-element-585f26dd .title { font-family: var(--font); font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.woo .elementor-30339 .elementor-element.elementor-element-4ef2be0e > .elementor-widget-container { padding: 8px 24px 24px !important; border: 1px solid var(--line); border-radius: 26px; background: #fff !important; box-shadow: var(--sh-1); }
+.woo .woocommerce-checkout-review-order-table { margin: 0; border: 0; }
+.woo .woocommerce-checkout-review-order-table :is(th, td) { padding: 15px 0; border-color: var(--line); font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--text); vertical-align: middle; }
+.woo .woocommerce-checkout-review-order-table td .amount { font-size: inherit; font-weight: 600; color: var(--ink); }
+.woo .woocommerce-checkout-review-order-table thead th { font-size: 14px; color: var(--mute); text-transform: none; letter-spacing: 0; border-bottom-width: 1px; }
+.woo .woocommerce-checkout-review-order-table .cart_item .product-name { font-size: 18px; font-weight: 700; color: var(--ink); }
+.woo .woocommerce-checkout-review-order-table .product-quantity { font-size: 15px; font-weight: 500; color: var(--mute); }
+.woo .woocommerce-checkout-review-order-table .order-total :is(th, td) { font-size: 18px; font-weight: 700; color: var(--ink); }
+.woo .woocommerce-checkout-review-order-table .order-total .amount { font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--brand); }
+.woo .sm-coupon { margin-top: 18px; }
+.woo .sm-coupon-row .sm-btn { height: 56px; min-width: 104px; padding: 0 22px; border-radius: 17px; box-shadow: none; }
+.woo .sm-coupon-row input[readonly] { border-color: #A5DDBF; background: var(--green-bg); color: var(--green); font-weight: 600; }
+.woo .sm-coupon-msg { font-size: 14px; }
+.woo .sm-coupon-msg.ok, .woo .sm-discount th, .woo .sm-discount td, .woo .sm-discount .amount { color: var(--green) !important; }
+
+/* ------------------------------------------------------------ 5. طرق الدفع */
+.woo .wd-payment-methods .woocommerce-checkout-payment { padding: 0; border: 0; background: transparent; }
+.woo .wc_payment_methods { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; padding: 0; border: 0; list-style: none; }
+.woo .wc_payment_methods > li.wc_payment_method { margin: 0; padding: 17px 20px; border: 1.5px solid var(--line); border-radius: 22px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.woo .wc_payment_methods > li.wc_payment_method:has(> input:checked) { border-color: var(--brand); box-shadow: 0 0 0 5px rgba(var(--brand-rgb), .1); }
+.woo .elementor-30339 .elementor-element.elementor-element-54b79a0d .payment_methods li > label { font-family: var(--font); font-size: 16.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.woo .wc_payment_method > input[type="radio"] { accent-color: var(--brand); }
+.woo .elementor-30339 .elementor-element.elementor-element-54b79a0d .payment_box { margin: 14px 0 0; padding: 18px; border: 0; border-radius: 18px; background: var(--canvas) !important; color: var(--text); font-size: 14.5px; }
+.woo .payment_box::before { display: none !important; }
+.woo .payment_box input:is(.input-text, [type="text"], [type="tel"], [type="password"]) { background: #fff; height: 52px; }
+.woo .payment_box label { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.woo .elementor-30339 .elementor-element.elementor-element-54b79a0d .woocommerce-terms-and-conditions { border-radius: 18px; background: #fff !important; }
+.woo .sm-terms-notice { border: 0 !important; border-radius: 18px !important; background: var(--sky-bg) !important; color: var(--ink) !important; font-size: 14.5px !important; }
+.woo .sm-terms-notice a { color: var(--brand) !important; font-weight: 600; }
+.woo #place_order, .woo .place-order button.alt { width: 100%; height: 60px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-family: var(--font); font-size: 18px; font-weight: 600; text-transform: none; letter-spacing: 0; box-shadow: 0 16px 30px -14px rgba(var(--brand-rgb), .75); }
+.woo #place_order:hover, .woo .place-order button.alt:hover { background: var(--brand-deep); color: #fff; }
+
+/* نموذج البطاقة: بلا مربع داخل مربع */
+.woo .payment_box > p { margin-bottom: 14px; }
+.woo .payment_box fieldset#wc-moyasar-cc-form.wc-payment-form { margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.woo .payment_box fieldset.wc-payment-form .form-row { margin-bottom: 14px; }
+.woo .payment_box fieldset.wc-payment-form input.input-text { width: 100%; height: 52px !important; padding-inline: 16px; border: 1.5px solid var(--line) !important; border-radius: 15px !important; background: #fff !important; }
+.woo .payment_box fieldset.wc-payment-form input.input-text:focus { border-color: var(--brand) !important; }
+.woo .moyasar-supported-brands { margin-bottom: 10px; }
+
+/* ------------------------------------------------------------ 6. التنبيهات */
+.woo :is(.woocommerce-message, .woocommerce-info, .woocommerce-error, .wd-notice) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 18px; padding: 20px 26px; border: 0; border-radius: 24px; background: var(--sky-bg); color: var(--ink); font-size: 16px; line-height: 1.8; }
+.woo :is(.woocommerce-message, .woocommerce-info, .woocommerce-error)::before { display: none; }
+.woo .woocommerce-error { background: #FDECEC; color: #8E1B1B; }
+.woo :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) a:not(.button) { color: var(--brand); font-weight: 600; text-decoration: none; }
+.woo :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) .button, .woo #sm-order .button { height: 50px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-family: var(--font); font-size: 15.5px; font-weight: 600; text-transform: none; text-decoration: none; --btn-color: #fff; --btn-color-hover: #fff; --btn-bgcolor: var(--brand); --btn-bgcolor-hover: var(--brand-deep); }
+
+/* ------------------------------------------------------------ 7. تم استلام الطلب */
+.woo #sm-order { max-width: var(--body); margin: 34px auto 24px; }
+.woo #sm-order .woocommerce-thankyou-order-received { margin: 0 0 24px; padding: 26px; border: 0; border-radius: 28px; background: var(--green-bg); color: #0E5F39; font-family: var(--font); font-size: 25px; font-weight: 700; line-height: 1.6; text-align: center; }
+.woo #sm-order .woocommerce-order-overview { gap: 18px 0; margin: 0 0 26px; padding: 28px 12px; border: 1px solid var(--line); border-radius: 28px; background: #fff; box-shadow: var(--sh-1); list-style: none; }
+.woo #sm-order .woocommerce-order-overview li { border-color: var(--line); border-inline-end: 1px solid var(--line); font-size: 14px; color: var(--mute); }
+.woo #sm-order .woocommerce-order-overview li:last-child { border-inline-end: 0; }
+.woo #sm-order .woocommerce-order-overview li strong { margin-top: 6px; font-size: 17.5px; font-weight: 700; color: var(--ink); }
+.woo #sm-order :is(.woocommerce-order-details__title, .woocommerce-column__title) { margin: 34px 0 14px; font-family: var(--font); font-size: 24px; font-weight: 700; color: var(--ink); }
+.woo #sm-order .woocommerce-table--order-details { width: 100%; overflow: hidden; border: 1px solid var(--line); border-collapse: separate; border-spacing: 0; border-radius: 26px; background: #fff; box-shadow: var(--sh-1); }
+.woo #sm-order .woocommerce-table--order-details :is(th, td) { padding: 16px 24px; border-color: var(--line); font-family: var(--font); font-size: 16px; color: var(--text); }
+.woo #sm-order .woocommerce-table--order-details thead th { font-size: 14px; font-weight: 500; color: var(--mute); text-transform: none; }
+.woo #sm-order .woocommerce-table--order-details .product-name { color: var(--ink); font-weight: 600; }
+.woo #sm-order .woocommerce-table--order-details tfoot td { color: var(--ink); font-weight: 600; }
+.woo #sm-order .woocommerce-table--order-details tfoot td .amount { color: inherit; font-size: inherit; }
+.woo #sm-order .woocommerce-customer-details address { padding: 22px 26px; border: 1px solid var(--line); border-radius: 24px; background: #fff; color: var(--text); font-style: normal; }
+
+/* ------------------------------------------------------------ 8. الجوال */
+@media (max-width: 1024px) {
+  .woo .elementor-30339 .elementor-element.elementor-element-51af3e86 { --flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .woo .elementor-29084 .elementor-element.elementor-element-01cd426 { --padding-top: 116px; --padding-bottom: 12px; }
+  .woo .sm-stepper, .woo .woocommerce-additional-fields { padding: 24px 18px; border-radius: 26px; }
+  .woo .elementor-30339 .elementor-element.elementor-element-43db0318 { --padding-top: 24px; --padding-bottom: 16px; --padding-left: 14px; --padding-right: 14px; border-radius: 30px; }
+  .woo .elementor-30339 .elementor-element.elementor-element-4ef2be0e > .elementor-widget-container { padding: 6px 18px 20px !important; }
+  .woo .sm-step-actions .sm-btn { flex: 1 1 auto; justify-content: center; }
+  .woo .sm-section { padding: 18px 14px; }
+  .woo .wc_payment_methods > li.wc_payment_method { padding: 15px 14px; }
+  .woo .elementor-30339 .elementor-element.elementor-element-54b79a0d .payment_box { padding: 14px; }
+  .woo :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) { padding: 18px 20px; }
+  .woo #sm-order .woocommerce-order-overview li { flex-basis: 48%; border-inline-end: 0; }
+  .woo #sm-order .woocommerce-thankyou-order-received { font-size: 20px; padding: 20px; }
+  .woo #sm-order .woocommerce-table--order-details :is(th, td) { padding: 14px 16px; font-size: 15px; }
+}

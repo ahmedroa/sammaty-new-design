@@ -1,0 +1,125 @@
+@font-face {
+	font-weight: normal;
+	font-style: normal;
+	font-family: "woodmart-font";
+	src: url("../../../themes/woodmart/fonts/woodmart-font-1-400.woff2?v=8.3.7") format("woff2");
+}
+
+@font-face {
+	font-family: "star";
+	font-weight: 400;
+	font-style: normal;
+	src: url("../../../plugins/woocommerce/assets/fonts/star.eot?#iefix") format("embedded-opentype"), url("../../../plugins/woocommerce/assets/fonts/star.woff") format("woff"), url("../../../plugins/woocommerce/assets/fonts/star.ttf") format("truetype"), url("../../../plugins/woocommerce/assets/fonts/star.svg#star") format("svg");
+}
+
+@font-face {
+	font-family: "WooCommerce";
+	font-weight: 400;
+	font-style: normal;
+	src: url("../../../plugins/woocommerce/assets/fonts/WooCommerce.eot?#iefix") format("embedded-opentype"), url("../../../plugins/woocommerce/assets/fonts/WooCommerce.woff") format("woff"), url("../../../plugins/woocommerce/assets/fonts/WooCommerce.ttf") format("truetype"), url("../../../plugins/woocommerce/assets/fonts/WooCommerce.svg#WooCommerce") format("svg");
+}
+
+:root {
+	--wd-text-font: "Cairo", Arial, Helvetica, sans-serif;
+	--wd-text-font-weight: 400;
+	--wd-text-color: rgb(31,41,55);
+	--wd-text-font-size: 15px;
+	--wd-title-font: "Cairo", Arial, Helvetica, sans-serif;
+	--wd-title-font-weight: 600;
+	--wd-title-color: rgb(31,41,55);
+	--wd-entities-title-font: "Cairo", Arial, Helvetica, sans-serif;
+	--wd-entities-title-font-weight: 500;
+	--wd-entities-title-color: rgb(31,41,55);
+	--wd-entities-title-color-hover: rgb(24, 65, 135);
+	--wd-alternative-font: "Cairo", Arial, Helvetica, sans-serif;
+	--wd-widget-title-font: "Cairo", Arial, Helvetica, sans-serif;
+	--wd-widget-title-font-weight: 600;
+	--wd-widget-title-transform: uppercase;
+	--wd-widget-title-color: rgb(31,41,55);
+	--wd-widget-title-font-size: 16px;
+	--wd-header-el-font: "Cairo", Arial, Helvetica, sans-serif;
+	--wd-header-el-font-weight: 700;
+	--wd-header-el-transform: uppercase;
+	--wd-header-el-font-size: 13px;
+	--wd-otl-style: dotted;
+	--wd-otl-width: 2px;
+	--wd-primary-color: rgb(31,41,55);
+	--wd-alternative-color: rgb(24,65,135);
+	--btn-default-font-family: "Cairo", Arial, Helvetica, sans-serif;
+	--btn-default-font-weight: 500;
+	--btn-default-bgcolor: rgb(24,65,135);
+	--btn-default-bgcolor-hover: rgb(31,41,55);
+	--btn-default-color: rgb(255,255,255);
+	--btn-default-color-hover: rgb(255,255,255);
+	--btn-accented-font-family: "Cairo", Arial, Helvetica, sans-serif;
+	--btn-accented-font-weight: 500;
+	--btn-accented-bgcolor: rgb(24,65,135);
+	--btn-accented-bgcolor-hover: rgb(31,41,55);
+	--btn-accented-color: rgb(255,255,255);
+	--btn-accented-color-hover: rgb(255,255,255);
+	--wd-form-brd-width: 2px;
+	--notices-success-bg: #459647;
+	--notices-success-color: #fff;
+	--notices-warning-bg: #E0B252;
+	--notices-warning-color: #fff;
+	--wd-link-color: #333333;
+	--wd-link-color-hover: #242424;
+}
+.wd-age-verify-wrap {
+	--wd-popup-width: 500px;
+}
+.wd-popup.wd-promo-popup {
+	background-color: #111111;
+	background-image: url(../../2021/08/promo-popup.jpg);
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center center;
+}
+.wd-promo-popup-wrap {
+	--wd-popup-width: 800px;
+	--wd-popup-padding: 15px;
+}
+:is(.woodmart-woocommerce-layered-nav, .wd-product-category-filter) .wd-scroll-content {
+	max-height: 223px;
+}
+.wd-page-title .wd-page-title-bg img {
+	object-fit: cover;
+	object-position: center center;
+}
+.wd-footer {
+	background-color: #ffffff;
+	background-image: none;
+}
+html .product-image-summary-wrap .product_title, html .wd-single-title .product_title {
+	font-weight: 600;
+}
+body, [class*=color-scheme-light], [class*=color-scheme-dark], .wd-search-form[class*="wd-header-search-form"] form.searchform, .wd-el-search .searchform {
+	--wd-form-brd-color-focus: rgb(31,41,55);
+}
+.mfp-wrap.wd-popup-quick-view-wrap {
+	--wd-popup-width: 920px;
+}
+:root{
+--wd-container-w: 1222px;
+--wd-form-brd-radius: 5px;
+--btn-default-brd-radius: 5px;
+--btn-default-box-shadow: none;
+--btn-default-box-shadow-hover: none;
+--btn-accented-brd-radius: 5px;
+--btn-accented-box-shadow: none;
+--btn-accented-box-shadow-hover: none;
+--wd-brd-radius: 0px;
+}
+
+@media (min-width: 1222px) {
+section.elementor-section.wd-section-stretch > .elementor-container {
+margin-left: auto;
+margin-right: auto;
+}
+}
+
+
+.wd-page-title {
+background-color: #0a0a0a;
+}
+
