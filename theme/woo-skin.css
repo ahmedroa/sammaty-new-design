@@ -31,6 +31,9 @@ body.woo.elementor-kit-7 {
 .woo .foot :is(ul, li) { list-style: none; margin: 0; padding-inline-start: 0; --list-mb: 0; --li-mb: 0; }
 .woo .foot :is(h3, b, small) { font-family: var(--font); }
 .woo .foot img, .woo .top img { max-width: none; }
+.woo .foot-col li + li { margin-top: 12px; }
+.woo .foot :is(.foot-brand > p, .foot-col li) { font-size: 15.5px; line-height: 1.85; }
+.woo .foot-col h3 { font-size: 17px; line-height: 1.6; margin-bottom: 20px; }
 
 /* ------------------------------------------------------------ 2. رأس الصفحة: نفس موجات الصوت */
 .woo .main-page-wrapper { position: relative; padding-top: 0; margin-top: 0; background: transparent; }
